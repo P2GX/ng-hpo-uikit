@@ -129,12 +129,16 @@ export class HpoPolishingWorkspaceComponent {
     });
   }
   
-
+  // remove the highlight from the original text that had been matched to termId
   protected deleteAnnotationEverywhere(termId: string): void {
     this.localSentences.update(sentences =>
       sentences.map(s => ({
         ...s,
-        segments: s.segments.filter(seg => seg.kind !== 'hit' || seg.hit.termId !== termId)
+        segments: s.segments.map(seg =>
+          seg.kind === 'hit' && seg.hit.termId === termId
+            ? { kind: 'text' as const, text: seg.text, span: { ...seg.hit.span } }
+            : seg
+        )
       }))
     );
   }

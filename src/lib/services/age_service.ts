@@ -45,6 +45,10 @@ export class AgeService {
     readonly allAvailableTerms = computed(() => {
         return Array.from(new Set([...this.ALLOWED_AGE_LABELS, ...this._selectedTerms()]));
     });
+    // keep track of last age applied by user, often we apply it to a series of HPO terms
+    private _lastApplied = signal<string | undefined>(undefined);
+    readonly lastApplied = this._lastApplied.asReadonly();
+
     /**
      * Returns true if the input is 
      * 1. A valid ISO8601 age string.
@@ -156,6 +160,13 @@ export class AgeService {
         const upper = input.toUpperCase();
         if (ISO8601_RE.test(upper)) return upper;
         return this.mapYmdToIso(input);
+    }
+
+    /** Called by the age dialog only (not on cohort load), so it means "last thing the curator chose". */
+    setLastApplied(term: string) {
+        if (term && term.trim().toLowerCase() !== 'na') {
+            this._lastApplied.set(term);
+        }
     }
 
 }
