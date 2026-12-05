@@ -50,8 +50,7 @@ export class HpoAgeSelectorDialogComponent implements OnInit {
   }
 
   public open(): void {
-    const current = this.currentSelection();
-    this.customAge.set(current && current !== 'na' ? current : '');
+    this.customAge.set('');
     this.dialogRef.nativeElement.showModal();
     this.showSuggestions.set(false);
   }
