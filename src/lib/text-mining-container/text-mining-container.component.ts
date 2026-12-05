@@ -91,6 +91,7 @@ export class TextMiningContainerComponent {
   }
 
   protected getTooltipText(hit: FenominalHit): string {
-    return `ID: ${hit.termId}\nSpan: [${hit.span.start}, ${hit.span.end}]`;
+    const status = hit.excluded ? ' (excluded)' : '';
+    return `${hit.label}${status}\nID: ${hit.termId}`;
   }
 }
