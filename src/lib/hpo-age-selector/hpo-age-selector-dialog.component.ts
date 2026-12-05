@@ -65,6 +65,7 @@ export class HpoAgeSelectorDialogComponent implements OnInit {
     if (term) {
       this.showSuggestions.set(false);
       this.ageService.addSelectedTerm(term); 
+      this.ageService.setLastApplied(term);
       this.selected.emit(term);
       this.close();
     }
@@ -77,6 +78,7 @@ export class HpoAgeSelectorDialogComponent implements OnInit {
     if (processedVal) {
       this.ageService.addSelectedTerm(processedVal);
       this.selected.emit(processedVal);
+      this.ageService.setLastApplied(processedVal);
       this.close();
     } else {
       this.notificationService.showError(
