@@ -7,6 +7,12 @@
 
   <div class="dialog-content">
     <div class="dialog-stack">
+      @if (lastApplied(); as last) {
+        <button type="button" class="btn-use-last" (click)="onUseLast()"
+                title="Re-apply the age you set most recently">
+          Use last: {{ last }}
+        </button>
+      }
       @if (existingAgeStrings().length > 0) {
         <div class="selection-section">
           <label class="section-label">Choose Existing</label>
@@ -57,6 +63,9 @@
         </div>
         <div class="action-row">
           <button type="button" class="btn-outline-primary" (click)="onSubmitCustom()">Use</button>
+          @if (lastApplied(); as last) {
+            <button type="button" class="btn-use-last" (click)="onUseLast()">Use last: {{ last }}</button>
+          }
           <button type="button" class="btn-outline-cancel" (click)="onCancel()">Cancel</button>
         </div>
       </div>

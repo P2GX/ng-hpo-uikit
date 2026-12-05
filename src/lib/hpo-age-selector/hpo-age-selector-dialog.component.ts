@@ -28,6 +28,9 @@ export class HpoAgeSelectorDialogComponent implements OnInit {
   showSuggestions = signal(false);
   
   existingAgeStrings = computed(() => this.ageService.selectedTerms());
+  readonly lastApplied = this.ageService.lastApplied;
+
+
 
   filteredTerms = computed(() => {
     const typed = this.customAge().trim().toLowerCase();
@@ -106,6 +109,17 @@ export class HpoAgeSelectorDialogComponent implements OnInit {
     const target = event.target as HTMLElement;
     if (!target.closest('.manual-entry')) {
       this.showSuggestions.set(false);
+    }
+  }
+
+  onUseLast(): void {
+    const term = this.lastApplied();
+    if (term) {
+      this.showSuggestions.set(false);
+      this.ageService.addSelectedTerm(term);
+      this.ageService.setLastApplied(term);
+      this.selected.emit(term);
+      this.close();
     }
   }
 }
