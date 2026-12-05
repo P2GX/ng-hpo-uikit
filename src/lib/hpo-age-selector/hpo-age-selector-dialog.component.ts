@@ -30,6 +30,9 @@ export class HpoAgeSelectorDialogComponent implements OnInit {
   existingAgeStrings = computed(() => this.ageService.selectedTerms());
   readonly lastApplied = this.ageService.lastApplied;
 
+  readonly showUseLast = computed(
+    () => !!this.lastApplied() && !this.customAge().trim()
+  );
 
 
   filteredTerms = computed(() => {

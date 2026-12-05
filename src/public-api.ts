@@ -16,6 +16,7 @@ export * from './lib/hpo-annotation-polish-row/hpo-modifier-selector.component';
 export * from './lib/ontology-autocomplete/ontology-autocomplete.component'
 export * from './lib/hpo-polishing-workspace/hpo-polishing-workspace.component';
 export * from './lib/hpo-age-selector/hpo-age-selector.component';
+export * from './lib/hpo-age-selector/hpo-age-selector-dialog.component';
 export * from './lib/hpo-mining/hpo-mining.component';
 export * from './lib/hpo-modifier/hpo-modifier.component';
 export * from './lib/load-ontology/load-ontology.component';

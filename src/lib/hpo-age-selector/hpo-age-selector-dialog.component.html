@@ -7,10 +7,10 @@
 
   <div class="dialog-content">
     <div class="dialog-stack">
-      @if (lastApplied(); as last) {
+      @if (showUseLast(); as last) {
         <button type="button" class="btn-use-last" (click)="onUseLast()"
                 title="Re-apply the age you set most recently">
-          Use last: {{ last }}
+          Use last: {{ lastApplied() }}
         </button>
       }
       @if (existingAgeStrings().length > 0) {
@@ -63,8 +63,8 @@
         </div>
         <div class="action-row">
           <button type="button" class="btn-outline-primary" (click)="onSubmitCustom()">Use</button>
-          @if (lastApplied(); as last) {
-            <button type="button" class="btn-use-last" (click)="onUseLast()">Use last: {{ last }}</button>
+          @if (showUseLast()) {
+            <button type="button" class="btn-use-last" (click)="onUseLast()">Use last: {{ lastApplied() }}</button>
           }
           <button type="button" class="btn-outline-cancel" (click)="onCancel()">Cancel</button>
         </div>
