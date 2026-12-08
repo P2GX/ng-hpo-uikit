@@ -1,7 +1,6 @@
-// ontology-autocomplete.component.ts
 import { Component, input, output, viewChild, effect, ElementRef, signal, HostListener, computed } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { debounceTime, switchMap, of, map, startWith } from 'rxjs';
+import { debounceTime, switchMap, of, map, startWith, distinctUntilChanged, catchError } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { OntologyMatch } from '../models/ontology-dto'; 
 import { OntologyAutocompleteProvider } from '../models/hpo-annotation-models';
@@ -78,35 +77,30 @@ export class OntologyAutocompleteComponent {
     return text.length > 0 && text !== this.activeSelection()?.label && this.control.touched;
   });
 
+  private readonly cache = new Map<string, OntologyMatch[]>();
+
   options = toSignal(
-    this.control.valueChanges.pipe(
-      startWith(this.control.value),
-      debounceTime(300),
-      switchMap((value) => {
-        const query = typeof value === 'string' ? value.trim() : '';
-        if (!query) {
-          this.activeSelection.set(null);
-          return of([]);
-        }
-        // If the current input text matches the active selection, don't search
-        if (query === this.activeSelection()?.label) {
-          return of([]);
-        }
-        // If the user typed something different than the active selection, 
-        // clear the old selection so they can search for a new term!
-        if (this.activeSelection() !== null) {
-          this.activeSelection.set(null);
-        }
-        // Perform autocomplete with fenominal!
-        if (query.length > 2) {
-          return this.autocompleteProvider()(query);
-        }
-        // fall back
-        return of([]);
-      })
-    ),
-    { initialValue: [] as OntologyMatch[] }
-  );
+  this.control.valueChanges.pipe(
+    startWith(this.control.value),
+    map(v => (typeof v === 'string' ? v.trim() : '')),
+    debounceTime(400),
+    distinctUntilChanged(),
+    switchMap(query => {
+      if (!query) { this.activeSelection.set(null); return of([] as OntologyMatch[]); }
+      if (query === this.activeSelection()?.label) return of([] as OntologyMatch[]);
+      if (this.activeSelection() !== null) this.activeSelection.set(null);
+      if (query.length < 3) return of([] as OntologyMatch[]);
+
+      const hit = this.cache.get(query);
+      if (hit) return of(hit);
+      return this.autocompleteProvider()(query).pipe(
+        map(res => { this.cache.set(query, res); return res; }),
+        catchError(() => of([] as OntologyMatch[]))   // one failure must not kill the stream
+      );
+    })
+  ),
+  { initialValue: [] as OntologyMatch[] }
+);
 
   // Close the dropdown cleanly when clicking completely outside the host element
   @HostListener('document:click', ['$event'])
