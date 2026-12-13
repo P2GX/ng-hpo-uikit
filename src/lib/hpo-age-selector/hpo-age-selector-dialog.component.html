@@ -51,12 +51,15 @@
                 spellcheck="false"
                 autocomplete="off"
                 placeholder="e.g. P35Y">
-        @if (showSuggestions() && filteredTerms().length > 0) {
+        @if (showSuggestions() && (newValidTerm() || filteredTerms().length > 0)) {
           <ul class="native-autocomplete-list">
-            @for (term of filteredTerms(); track term) {
-              <li class="autocomplete-option" (click)="onSelectExisting(term)">
-                {{ term }}
+            @if (newValidTerm(); as nv) {
+              <li class="autocomplete-option new-option" (click)="onSubmitCustom()">
+                Use “{{ nv }}” <span class="new-badge">new</span>
               </li>
+            }
+            @for (term of filteredTerms(); track term) {
+              <li class="autocomplete-option" (click)="onSelectExisting(term)">{{ term }}</li>
             }
           </ul>
         }

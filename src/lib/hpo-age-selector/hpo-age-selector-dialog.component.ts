@@ -35,11 +35,27 @@ export class HpoAgeSelectorDialogComponent implements OnInit {
   );
 
 
-  filteredTerms = computed(() => {
-    const typed = this.customAge().trim().toLowerCase();
-    if (!typed) return [];
-    const allAvailable = this.ageService.allAvailableTerms();
-    return allAvailable.filter(t => t.toLowerCase().includes(typed));
+ filteredTerms = computed(() => {
+  const typed = this.customAge().trim().toLowerCase();
+  if (!typed) return [];
+  return this.ageService.allAvailableTerms()
+    .filter(t => t.toLowerCase().includes(typed))
+    .sort((a, b) => {
+      const ap = a.toLowerCase().startsWith(typed) ? 0 : 1;
+      const bp = b.toLowerCase().startsWith(typed) ? 0 : 1;
+      return ap - bp || a.length - b.length;
+    })
+    .slice(0, 6);
+});
+  /** The typed text, if it parses to a valid age that is not already in the list. */
+  newValidTerm = computed(() => {
+    const typed = this.customAge().trim();
+    if (!typed) return null;
+    const normalized = this.ageService.normalizeAgeInput(typed);
+    if (!normalized) return null;
+    const exists = this.ageService.allAvailableTerms()
+      .some(t => t.toLowerCase() === normalized.toLowerCase());
+    return exists ? null : normalized;
   });
 
   ngOnInit(): void {

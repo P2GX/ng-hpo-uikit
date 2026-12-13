@@ -100,10 +100,6 @@ dialog.compact-dialog-overlay {
   gap: 12px;
 }
 
-.position-relative {
-  position: relative; // Forces the absolute child to anchor here
-}
-
 .custom-form-field {
   display: flex;
   flex-direction: column;
@@ -131,7 +127,7 @@ dialog.compact-dialog-overlay {
 }
 
 .native-autocomplete-list {
-  position: absolute;
+  position: static;
   top: 100%;
   left: 0;
   right: 0;
@@ -142,7 +138,7 @@ dialog.compact-dialog-overlay {
   list-style: none;
   padding: 0;
   margin: 2px 0 0 0;
-  max-height: 180px;
+  max-height: 150px;
   overflow-y: auto;
   z-index: 10;
 
@@ -156,6 +152,8 @@ dialog.compact-dialog-overlay {
       color: #2563eb;
     }
   }
+  .autocomplete-option.new-option { font-weight: 600; color: #2563eb; }
+  .new-badge { font-size: 0.7rem; margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: #dbeafe; }
 }
 
 .action-row {
