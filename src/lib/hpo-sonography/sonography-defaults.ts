@@ -79,10 +79,14 @@ export function sonographyDefaults(): SonographyEntity[] {
 }
 
 
-
 // BEGIN GENERATED ROWS (from tools/sonography/sonography-defaults.tsv; do not edit by hand, edit the TSV and regenerate)
 // prettier-ignore
 const ROWS: readonly SonographyDefaultRow[] = [
+  ["Fetal growth restriction", "HP:0001511", "Fetal growth restriction", "HP:0001511", "Fetal growth restriction", "P10", "-", "-", "-", "-", "-", "IUGR"],
+  ["Fetal scapula length", "HP:0020408", "Reduced fetal scapula length", "HP:0020408", "Reduced fetal scapula length", "P5", "-", "-", "-", "-", "-", "SL"],
+  ["Fetal clavicle length", "HP:0020409", "Reduced fetal clavicle length", "HP:0020409", "Reduced fetal clavicle length", "P5", "-", "-", "-", "-", "-", "CL"],
+  ["Fetal femur length:biparietal diameter ratio", "HP:0020413", "Decreased fetal femur length:biparietal diameter ratio", "HP:0020413", "Decreased fetal femur length:biparietal diameter ratio", "0.376", "-", "-", "-", "-", "-", "FL:BDP"],
+  ["Fetal rib length", "HP:0020423", "Decreased fetal rib length", "HP:0020423", "Decreased fetal rib length", "P5", "-", "-", "-", "-", "-", "RL"],
   ["Fetal humerus length", "HP:0011429", "Short fetal humerus length", "HP:0011429", "Short fetal humerus length", "P5", "A short humerus length is defined as a fetal humerus length below the 5th percentile for gestational age, or a ratio of observed-to-expected humeral length (based on biparietal diameter) of <0.90.", "-", "-", "-", "-", "HL"],
   ["Fetal femur/foot length ratio", "HP:0025663", "Reduced fetal femur/foot length ratio", "HP:0025663", "Reduced fetal femur/foot length ratio", "0.89", "-", "-", "-", "-", "-", "FL:foot ratio"],
   ["Fetal femur length:abdominal circumference ratio", "HP:0020412", "Decreased fetal femur length:abdominal circumference ratio", "HP:0020412", "Decreased fetal femur length:abdominal circumference ratio", "0.16", "-", "-", "-", "-", "-", "FL:AC ratio"],

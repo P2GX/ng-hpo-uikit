@@ -1,4 +1,9 @@
 entity	abbreviation	anchor_id	anchor_label	low_id	low_label	low_cutoff	low_note	high_id	high_label	high_cutoff	high_note
+Fetal growth restriction	IUGR	HP:0001511	Fetal growth restriction	HP:0001511	Fetal growth restriction	P10	-	-	-	-	-
+Fetal scapula length	SL	HP:0020408	Reduced fetal scapula length	HP:0020408	Reduced fetal scapula length	P5	-	-	-	-	-
+Fetal clavicle length	CL	HP:0020409	Reduced fetal clavicle length	HP:0020409	Reduced fetal clavicle length	P5	-	-	-	-	-
+Fetal femur length:biparietal diameter ratio	FL:BDP	HP:0020413	Decreased fetal femur length:biparietal diameter ratio	HP:0020413	Decreased fetal femur length:biparietal diameter ratio	0.376	-	-	-	-	-
+Fetal rib length	RL	HP:0020423	Decreased fetal rib length	HP:0020423	Decreased fetal rib length	P5	-	-	-	-	-
 Fetal humerus length	HL	HP:0011429	Short fetal humerus length	HP:0011429	Short fetal humerus length	P5	A short humerus length is defined as a fetal humerus length below the 5th percentile for gestational age, or a ratio of observed-to-expected humeral length (based on biparietal diameter) of <0.90.	-	-	-	-
 Fetal femur/foot length ratio	FL:foot ratio	HP:0025663	Reduced fetal femur/foot length ratio	HP:0025663	Reduced fetal femur/foot length ratio	0.89	-	-	-	-	-
 Fetal femur length:abdominal circumference ratio	FL:AC ratio	HP:0020412	Decreased fetal femur length:abdominal circumference ratio	HP:0020412	Decreased fetal femur length:abdominal circumference ratio	0.16	-	-	-	-	-
