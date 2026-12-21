@@ -1,0 +1,32 @@
+<div class="gai">
+  <span class="gai-label">{{ label() }}</span>
+
+  <span class="gai-fields" role="group" [attr.aria-label]="label()">
+    <input #weeksEl class="gai-num" type="number" inputmode="numeric" min="1" [attr.max]="maxWeeks" step="1"
+           aria-label="Weeks" placeholder="wk" autocomplete="off"
+           [value]="weeks()" (input)="onWeeks($event)" (keydown.enter)="entered.emit()">
+    <span class="gai-unit">weeks</span>
+    <input class="gai-num" type="number" inputmode="numeric" min="0" max="6" step="1"
+           aria-label="Days" placeholder="d" autocomplete="off"
+           [value]="days()" (input)="onDays($event)" (keydown.enter)="entered.emit()">
+    <span class="gai-unit">days</span>
+  </span>
+
+  @if (result().value; as v) {
+    <span class="gai-canonical" title="The value that will be recorded">{{ v }}</span>
+  }
+  @if (result().error; as e) {
+    <span class="gai-error" role="alert">{{ e }}</span>
+  } @else if (result().warning; as w) {
+    <span class="gai-warning">{{ w }}</span>
+  }
+
+  @if (recent().length) {
+    <span class="gai-recent">
+      <span class="gai-recent-label">Recent:</span>
+      @for (t of recent(); track t) {
+        <button type="button" class="gai-chip" [class.active]="value() === t" (click)="pick(t)">{{ t }}</button>
+      }
+    </span>
+  }
+</div>

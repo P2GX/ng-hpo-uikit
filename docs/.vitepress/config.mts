@@ -37,7 +37,9 @@ export default defineConfig({
           { text: "HPO Age Selector", link: '/components/hpo-age-selector'},
           { text: "Phenopacket Loader", link:  '/components/phenopacket-loader' } ,
           { text: 'Help button', link: '/components/help-button' },
-          { text: 'Notification service', link: '/components/notification-service' }
+          { text: 'Notification service', link: '/components/notification-service' },
+          { text: 'HPO Prenatal sonography', link: '/components/hpo-sonography-dialog' },
+          { text: 'Gestational age input', link: '/components/hpo-gestational-age-input' }
         ]
       },
       {

@@ -10,6 +10,16 @@ const RE_DAY = /(\d+)\s*d/i;
 const ISO8601_RE = /^P(?=\d)(?:\d+Y)?(?:\d+M)?(?:\d+D)?$/;
 // Matches G35w1d etc.
 const GESTATIONAL_AGE_RE = /^G\d{1,2}w(?:([0-6])d)?$/i;
+// Same, but captures the weeks and the (optional) days
+const GESTATIONAL_PARTS_RE = /^G(\d{1,2})w(?:([0-6])d)?$/i;
+/** Longest pregnancy we accept when a gestational age is built from weeks and days (in weeks). */
+const MAX_GESTATIONAL_WEEKS = 42;
+
+/** Length of a gestational age in days, for sorting. Gestational ages are validated before they get here. */
+function gestationalDays(term: string): number {
+    const m = GESTATIONAL_PARTS_RE.exec(term);
+    return m ? Number(m[1]) * 7 + (m[2] ? Number(m[2]) : 0) : Number.POSITIVE_INFINITY;
+}
 
 
 @Injectable({
@@ -45,6 +55,13 @@ export class AgeService {
     readonly allAvailableTerms = computed(() => {
         return Array.from(new Set([...this.ALLOWED_AGE_LABELS, ...this._selectedTerms()]));
     });
+    /** The remembered gestational ages (such as "G18w1d"), youngest first. For quick-pick lists. */
+    readonly gestationalTerms = computed(() =>
+        this._selectedTerms()
+            .filter(t => GESTATIONAL_AGE_RE.test(t))
+            .sort((a, b) => gestationalDays(a) - gestationalDays(b)));
+    /** Upper limit, in weeks, that formatGestationalAge accepts. */
+    readonly maxGestationalWeeks = MAX_GESTATIONAL_WEEKS;
     // keep track of last age applied by user, often we apply it to a series of HPO terms
     private _lastApplied = signal<string | undefined>(undefined);
     readonly lastApplied = this._lastApplied.asReadonly();
@@ -60,6 +77,27 @@ export class AgeService {
         this.ALLOWED_AGE_LABELS.has(input) || 
         ISO8601_RE.test(input) || 
         GESTATIONAL_AGE_RE.test(input);
+    }
+
+    /** True for a gestational age string such as "G18w" or "G18w1d". */
+    isGestationalAge(term: string): boolean {
+        return GESTATIONAL_AGE_RE.test(term);
+    }
+
+    /**
+     * Builds the canonical gestational age string: "G18w1d", or "G18w" when days is 0.
+     * Returns null unless weeks is a whole number from 1 to 42 and days a whole number from 0 to 6.
+     */
+    formatGestationalAge(weeks: number, days = 0): string | null {
+        if (!Number.isInteger(weeks) || !Number.isInteger(days)) return null;
+        if (weeks < 1 || weeks > MAX_GESTATIONAL_WEEKS || days < 0 || days > 6) return null;
+        return days === 0 ? `G${weeks}w` : `G${weeks}w${days}d`;
+    }
+
+    /** Inverse of formatGestationalAge: "G18w1d" gives { weeks: 18, days: 1 }. Null if it is not a gestational age. */
+    parseGestationalAge(term: string): { weeks: number; days: number } | null {
+        const m = GESTATIONAL_PARTS_RE.exec(term);
+        return m ? { weeks: Number(m[1]), days: m[2] ? Number(m[2]) : 0 } : null;
     }
 
     /** Expose an Angular validator that uses the same logic */

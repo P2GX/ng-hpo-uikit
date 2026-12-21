@@ -1,0 +1,112 @@
+<dialog #dlg class="compact-dialog-overlay sono-dialog"
+        (close)="onNativeClose()" (click)="onBackdropClick($event)">
+  <div class="sono-shell">
+    <h2 class="dialog-title">Prenatal sonography measurements</h2>
+
+    <div class="sono-exam">
+      <hpo-gestational-age-input
+        label="Exam gestational age"
+        [(value)]="gestationalAge"
+        (entered)="focusFirstRow()" />
+
+      @if (committedView().length) {
+        <div class="sono-committed" aria-label="Exams added">
+          <span class="sono-committed-label">Exams added:</span>
+          @for (x of committedView(); track $index) {
+            <span class="exam-chip">
+              {{ x.age }} ({{ x.count }} {{ x.count === 1 ? 'finding' : 'findings' }})
+              <button type="button" class="exam-remove" [attr.aria-label]="'Remove exam ' + x.age"
+                      (click)="onRemoveExam($index)">
+                <app-icon name="close" [size]="12" />
+              </button>
+            </span>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="sono-scroll">
+      <table class="sono-table">
+        <thead>
+          <tr><th>Entity</th><th>Low</th><th>High</th><th>Finding</th></tr>
+        </thead>
+        <tbody>
+          @for (e of data().entities; track e.anchor.hpoId) {
+            <tr>
+             <td class="entity">
+                <a href="#" (click)="openAnchor($event, e)"
+                  [title]="e.anchor.hpoLabel + ' (' + e.anchor.hpoId + ') – opens HPO'">{{ e.entity }}</a>
+                @if (e.abbreviation) {
+                  <span class="abbr">({{ e.abbreviation }})</span>
+                }
+              </td>
+
+              <td class="thr">
+                @if (e.low; as b) {
+                  {{ thresholdText(b, 'low') }}
+                  @if (b.note) {
+                    <button type="button" class="info-btn" aria-label="More information"
+                            [attr.aria-expanded]="openNote() === e.anchor.hpoId + ':low'"
+                            (click)="toggleNote(e.anchor.hpoId + ':low')">
+                      <app-icon name="info" [size]="14" />
+                    </button>
+                  }
+                } @else { <span class="none">—</span> }
+              </td>
+
+              <td class="thr">
+                @if (e.high; as b) {
+                  {{ thresholdText(b, 'high') }}
+                  @if (b.note) {
+                    <button type="button" class="info-btn" aria-label="More information"
+                            [attr.aria-expanded]="openNote() === e.anchor.hpoId + ':high'"
+                            (click)="toggleNote(e.anchor.hpoId + ':high')">
+                      <app-icon name="info" [size]="14" />
+                    </button>
+                  }
+                } @else { <span class="none">—</span> }
+              </td>
+
+              <td>
+                <div class="sono-segments" role="radiogroup" [attr.aria-label]="e.entity">
+                  @for (o of options; track o.value) {
+                    <label class="sono-seg" [attr.data-state]="o.value"
+                           [class.selected]="stateOf(e) === o.value"
+                           [class.disabled]="isDisabled(e, o.value)"
+                           [title]="titleFor(e, o.value)">
+                      <input type="radio" [name]="e.anchor.hpoId" [value]="o.value"
+                             [checked]="stateOf(e) === o.value"
+                             [disabled]="isDisabled(e, o.value)"
+                             (change)="set(e, o.value)">
+                      {{ o.text }}
+                    </label>
+                  }
+                </div>
+              </td>
+            </tr>
+
+            @if (openNote() === e.anchor.hpoId + ':low') {
+              <tr class="note-row"><td colspan="4"><b>Low:</b> {{ e.low?.note }}</td></tr>
+            }
+            @if (openNote() === e.anchor.hpoId + ':high') {
+              <tr class="note-row"><td colspan="4"><b>High:</b> {{ e.high?.note }}</td></tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sono-footer">
+      <span class="sono-summary">{{ nObserved() }} observed · {{ nExcluded() }} excluded</span>
+      @if (missingAge()) {
+        <span class="sono-hint" role="status">Enter a gestational age to add or apply.</span>
+      }
+      <button type="button" class="btn-outline-cancel" (click)="close()">Cancel</button>
+      <button type="button" class="btn-outline-primary" [disabled]="!hasSelection() || missingAge()"
+              title="Keep these findings under this age and start another exam"
+              (click)="onAddExam()">Add exam</button>
+      <button type="button" class="btn-outline-primary sono-apply" [disabled]="missingAge()"
+              (click)="onApply()">Apply</button>
+    </div>
+  </div>
+</dialog>

@@ -24,11 +24,14 @@ export * from './lib/orcid-dialog/orcid-dialog.component';
 export * from './lib/phenopacket-loader/phenopacket-loader.component';
 export * from './lib/models/fenominal-models';
 export * from './lib/models/hpo-annotation-models';
+export * from './lib/models/hpo-sonography-models';
 export * from './lib/models/ontology-dto';
 export * from './lib/text-mining-container/text-mining-container.component';
 export * from './lib/hpo-twostep-mining/hpo-twostep-mining.component'
 export * from './lib/hpo-document-button/document-button.component';
 export * from './lib/toast-container/toast-container.component';
 export * from './lib/services/age_service';
+export * from './lib/hpo-sonography/hpo-sonography-dialog.component';
+export * from './lib/hpo-gestational-age-input/hpo-gestational-age-input.component';
 
 

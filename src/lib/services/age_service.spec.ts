@@ -34,3 +34,43 @@ describe('AgeService.validateAgeInput', () => {
   });
 
 });
+describe('AgeService gestational age helpers', () => {
+  let service: AgeService;
+
+  beforeEach(() => {
+    service = new AgeService();
+  });
+
+  it.each([
+    [18, 1, 'G18w1d'],
+    [18, 0, 'G18w'],
+    [18, undefined, 'G18w'],
+    [1, 6, 'G1w6d'],
+    [42, 6, 'G42w6d'],
+  ])('formats %s weeks %s days as %s', (weeks, days, expected) => {
+    expect(service.formatGestationalAge(weeks, days)).toBe(expected);
+    expect(service.validateAgeInput(expected)).toBe(true);
+  });
+
+  it.each([
+    [0, 0], [43, 0], [18, 7], [18, -1], [18.5, 0], [18, 1.5], [Number.NaN, 0],
+  ])('refuses %s weeks %s days', (weeks, days) => {
+    expect(service.formatGestationalAge(weeks, days)).toBeNull();
+  });
+
+  it('parses a gestational age back into weeks and days', () => {
+    expect(service.parseGestationalAge('G18w1d')).toEqual({ weeks: 18, days: 1 });
+    expect(service.parseGestationalAge('G20w')).toEqual({ weeks: 20, days: 0 });
+    expect(service.parseGestationalAge('g20W3D')).toEqual({ weeks: 20, days: 3 });
+  });
+
+  it.each(['P1Y', 'Infantile onset', 'G20w7d', '', 'G'])('does not parse "%s"', input => {
+    expect(service.parseGestationalAge(input)).toBeNull();
+    expect(service.isGestationalAge(input)).toBe(false);
+  });
+
+  it('lists the remembered gestational ages, shortest first, and nothing else', () => {
+    service.addSelectedTerms(['G19w4d', 'P1Y', 'G18w1d', 'Infantile onset', 'G18w']);
+    expect(service.gestationalTerms()).toEqual(['G18w', 'G18w1d', 'G19w4d']);
+  });
+});
