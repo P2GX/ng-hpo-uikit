@@ -25,6 +25,7 @@ export * from './lib/phenopacket-loader/phenopacket-loader.component';
 export * from './lib/models/fenominal-models';
 export * from './lib/models/hpo-annotation-models';
 export * from './lib/models/hpo-sonography-models';
+export * from './lib/hpo-sonography/sonography-defaults';
 export * from './lib/models/ontology-dto';
 export * from './lib/text-mining-container/text-mining-container.component';
 export * from './lib/hpo-twostep-mining/hpo-twostep-mining.component'
