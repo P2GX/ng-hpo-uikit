@@ -75,6 +75,9 @@ export class HpoSonographyDialogComponent {
   private pending?: PolishedHpoAnnotation[];
   private emitted = false;
 
+  /** Text typed in the search box. */
+  protected query = signal('');
+
   constructor() {
     afterNextRender(() => this.dialogEl().nativeElement.showModal());
   }
@@ -154,6 +157,22 @@ export class HpoSonographyDialogComponent {
     this.emitted = true;
     this.done.emit(this.pending);
   }
+
+    /** Entities matching the query in the entity name, abbreviation, or any of its HPO labels. */
+  protected visibleEntities = computed(() => {
+    const q = this.query().trim().toLowerCase();
+    const all = this.data().entities;
+    if (!q) return all;
+    return all.filter(e =>
+      [e.entity, e.abbreviation, e.anchor.hpoLabel, e.low?.term.hpoLabel, e.high?.term.hpoLabel]
+        .some(s => s?.toLowerCase().includes(q)));
+  });
+
+  protected onQuery(ev: Event): void {
+    this.query.set((ev.target as HTMLInputElement).value);
+    this.openNote.set(null);   // a note row for a hidden entity would look orphaned
+  }
+  protected clearQuery(): void { this.query.set(''); }
 }
 
 function ordinal(n: number): string {
