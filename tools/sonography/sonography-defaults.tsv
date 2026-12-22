@@ -1,5 +1,10 @@
 entity	abbreviation	anchor_id	anchor_label	low_id	low_label	low_cutoff	low_note	high_id	high_label	high_cutoff	high_note
 Fetal growth restriction	IUGR	HP:0001511	Fetal growth restriction	HP:0001511	Fetal growth restriction	P10	-	-	-	-	-
+Biparietal diameter	BPD	HP:6001417	Abnormal biparietal diameter	HP:0020259	Decreased biparietal diameter	P3	2 SD below mean or P3	HP:0020260	Increased biparietal diameter	P97	2 SD above mean or P97
+Fetal head circumference	HC	HP:0020305	Abnormal fetal head circumference	HP:0020306	Decreased fetal head circumference	P3	2 SD below the mean or 3P	HP:0020307	Increased fetal head circumference	P97	2 SD above mean or 97P
+Fetal occipitofrontal diameter	OFD	HP:0020297	Abnormal occipitofrontal diameter	HP:0020298	Decreased occipitofrontal diameter	P5	-	HP:0020299	Increased occipitofrontal diameter	P95	-
+Fetal femur length	FL	HP:6001418	Abnormal fetal femur length	HP:0011428	Short fetal femur length	P2.5	Or < 0.9 of the length predicted from the biparietal diameter.	-	-	-	-
+Fetal abdominal circumference	AC	HP:0020303	Abnormal fetal abdominal circumference	HP:6000339	Decreased fetal abdominal circumference	P5	-	HP:0020304	Increased fetal abdominal circumference	P95	-
 Fetal scapula length	SL	HP:0020408	Reduced fetal scapula length	HP:0020408	Reduced fetal scapula length	P5	-	-	-	-	-
 Fetal clavicle length	CL	HP:0020409	Reduced fetal clavicle length	HP:0020409	Reduced fetal clavicle length	P5	-	-	-	-	-
 Fetal femur length:biparietal diameter ratio	FL:BDP	HP:0020413	Decreased fetal femur length:biparietal diameter ratio	HP:0020413	Decreased fetal femur length:biparietal diameter ratio	0.376	-	-	-	-	-
@@ -9,4 +14,3 @@ Fetal femur/foot length ratio	FL:foot ratio	HP:0025663	Reduced fetal femur/foot 
 Fetal femur length:abdominal circumference ratio	FL:AC ratio	HP:0020412	Decreased fetal femur length:abdominal circumference ratio	HP:0020412	Decreased fetal femur length:abdominal circumference ratio	0.16	-	-	-	-	-
 Fetal TC:AC ratio	TC:AC ratio	HP:0034226	Decreased fetal thoracic circumference:abdominal circumference ratio	HP:0034226	Decreased fetal thoracic circumference:abdominal circumference ratio	0.6	-	-	-	-	-
 Fetal thoracic circumference	ThC	HP:0020407	Reduced fetal thoracic circumference	HP:0020407	Reduced fetal thoracic circumference	P5	-	-	-	-	-
-Fetal femur length	FL	HP:6001418	Abnormal fetal femur length	HP:0011428	Short fetal femur length	P2.5	Or < 0.9 of the length predicted from the biparietal diameter.	-	-	-	-

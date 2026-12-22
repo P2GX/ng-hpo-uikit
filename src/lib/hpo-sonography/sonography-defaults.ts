@@ -83,6 +83,11 @@ export function sonographyDefaults(): SonographyEntity[] {
 // prettier-ignore
 const ROWS: readonly SonographyDefaultRow[] = [
   ["Fetal growth restriction", "HP:0001511", "Fetal growth restriction", "HP:0001511", "Fetal growth restriction", "P10", "-", "-", "-", "-", "-", "IUGR"],
+  ["Biparietal diameter", "HP:6001417", "Abnormal biparietal diameter", "HP:0020259", "Decreased biparietal diameter", "P3", "2 SD below mean or P3", "HP:0020260", "Increased biparietal diameter", "P97", "2 SD above mean or P97", "BPD"],
+  ["Fetal head circumference", "HP:0020305", "Abnormal fetal head circumference", "HP:0020306", "Decreased fetal head circumference", "P3", "2 SD below the mean or 3P", "HP:0020307", "Increased fetal head circumference", "P97", "2 SD above mean or 97P", "HC"],
+  ["Fetal occipitofrontal diameter", "HP:0020297", "Abnormal occipitofrontal diameter", "HP:0020298", "Decreased occipitofrontal diameter", "P5", "-", "HP:0020299", "Increased occipitofrontal diameter", "P95", "-", "OFD"],
+  ["Fetal femur length", "HP:6001418", "Abnormal fetal femur length", "HP:0011428", "Short fetal femur length", "P2.5", "Or < 0.9 of the length predicted from the biparietal diameter.", "-", "-", "-", "-", "FL"],
+  ["Fetal abdominal circumference", "HP:0020303", "Abnormal fetal abdominal circumference", "HP:6000339", "Decreased fetal abdominal circumference", "P5", "-", "HP:0020304", "Increased fetal abdominal circumference", "P95", "-", "AC"],
   ["Fetal scapula length", "HP:0020408", "Reduced fetal scapula length", "HP:0020408", "Reduced fetal scapula length", "P5", "-", "-", "-", "-", "-", "SL"],
   ["Fetal clavicle length", "HP:0020409", "Reduced fetal clavicle length", "HP:0020409", "Reduced fetal clavicle length", "P5", "-", "-", "-", "-", "-", "CL"],
   ["Fetal femur length:biparietal diameter ratio", "HP:0020413", "Decreased fetal femur length:biparietal diameter ratio", "HP:0020413", "Decreased fetal femur length:biparietal diameter ratio", "0.376", "-", "-", "-", "-", "-", "FL:BDP"],
@@ -92,6 +97,6 @@ const ROWS: readonly SonographyDefaultRow[] = [
   ["Fetal femur length:abdominal circumference ratio", "HP:0020412", "Decreased fetal femur length:abdominal circumference ratio", "HP:0020412", "Decreased fetal femur length:abdominal circumference ratio", "0.16", "-", "-", "-", "-", "-", "FL:AC ratio"],
   ["Fetal TC:AC ratio", "HP:0034226", "Decreased fetal thoracic circumference:abdominal circumference ratio", "HP:0034226", "Decreased fetal thoracic circumference:abdominal circumference ratio", "0.6", "-", "-", "-", "-", "-", "TC:AC ratio"],
   ["Fetal thoracic circumference", "HP:0020407", "Reduced fetal thoracic circumference", "HP:0020407", "Reduced fetal thoracic circumference", "P5", "-", "-", "-", "-", "-", "ThC"],
-  ["Fetal femur length", "HP:6001418", "Abnormal fetal femur length", "HP:0011428", "Short fetal femur length", "P2.5", "Or < 0.9 of the length predicted from the biparietal diameter.", "-", "-", "-", "-", "FL"],
 ];
 // END GENERATED ROWS
+
